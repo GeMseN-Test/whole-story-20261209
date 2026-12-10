@@ -1,20 +1,24 @@
-"""Write one whole tiny story to /output/entry.txt."""
+"""One Line, One Whole Story - rebuild entry.
 
-import os
+Prints a single line: a complete tiny story with a character, a turn,
+and an ending that reframes the opening image.
+"""
 
-LINE = (
-    "For ten years Dad left the porch light on for my runaway brother; "
-    "the night he came home, Dad switched it off and finally went to sleep."
+STORY = (
+    "For ten years Dad left the porch light on for my brother, who ran "
+    "away at sixteen; the night he came home carrying his own son, Dad "
+    "switched it off and finally slept."
 )
 
 
+def story_line() -> str:
+    """Return the one-line story, kept inside the 240 character gate."""
+    assert 1 <= len(STORY) <= 240
+    return STORY
+
+
 def main() -> None:
-    # Gate: one line, 1-240 characters, not only white space.
-    assert LINE.strip()
-    assert 1 <= len(LINE) <= 240
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-        fh.write(LINE)
+    print(story_line())
 
 
 if __name__ == "__main__":
